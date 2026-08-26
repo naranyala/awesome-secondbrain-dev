@@ -26,7 +26,9 @@ This list focuses on open-source, local-first, and developer-oriented projects. 
 - [Choose your starting point](#choose-your-starting-point)
 - [Reference architecture](#reference-architecture)
 - [Ready-to-use systems](#ready-to-use-systems)
+- [Web capture, extraction, and archiving](#web-capture-extraction-and-archiving)
 - [Developer building blocks](#developer-building-blocks)
+- [Systems programming and code intelligence](#systems-programming-and-code-intelligence)
 - [Concepts and inspiration](#concepts-and-inspiration)
 - [Build your own](#build-your-own)
 - [Evaluate a project](#evaluate-a-project)
@@ -45,6 +47,9 @@ There is no single best second brain. Start with the shape of the problem you ac
 | Explore connected ideas visually | [Stoa](https://github.com/stoa-wiki/stoa), [Memory Map](https://github.com/michaelkeating/memory-map), [Project Nexus](https://github.com/MAX-786/project-nexus), [4DPocket](https://github.com/onllm-dev/4DPocket) | Emphasizes entities, relationships, and discovery |
 | Build a multi-client product | [AgentVault](https://github.com/dporkka/agentvault), [HomeKB](https://github.com/do-md/homekb) | Shares one knowledge model across desktop, web, mobile, or browser clients |
 | Build a stateful agent application | [Letta](https://github.com/letta-ai/letta), [LangGraph](https://github.com/langchain-ai/langgraph), [Graphiti](https://github.com/getzep/graphiti) | Provides primitives for memory, tools, workflows, and evolving context |
+| Build a self-hosted RAG knowledge base | [Quivr](https://github.com/QuivrHQ/quivr), [second-brain-mcp](https://github.com/ddmanyes/second-brain-mcp), [rag-knowledge-base](https://github.com/yohasacura/rag-knowledge-base) | Ingests files, retrieves grounded context, and exposes a usable app or MCP surface |
+| Build a web-to-Markdown capture pipeline | [Crawl4AI](https://github.com/unclecode/crawl4ai), [getdocs](https://github.com/jonbakerfish/getdocs), [ArchiveBox](https://github.com/ArchiveBox/ArchiveBox), [Readability.js](https://github.com/mozilla/readability) | Turns live pages into clean, durable inputs while preserving URLs and provenance |
+| Index source code at systems speed | [tree-sitter](https://github.com/tree-sitter/tree-sitter), [SCIP](https://github.com/scip-code/scip), [Tantivy](https://github.com/quickwit-oss/tantivy), [codemogger](https://github.com/glommer/codemogger) | Combines syntax-aware chunks, code relationships, and fast local lexical retrieval |
 
 ## Reference architecture
 
@@ -130,6 +135,8 @@ Systems that persist context across agent sessions, projects, or tools.
 - [**Remember.md**](https://github.com/remember-md/remember) — An AI-powered second brain with structured people, projects, decisions, tasks, and journal pages connected by wikilinks.
 - [**Cognee**](https://github.com/topoteretes/cognee) — An open-source AI memory platform that ingests data into a self-hosted knowledge graph for persistent, feedback-aware agent memory.
 - [**Mem0**](https://github.com/mem0ai/mem0) — A production-oriented memory layer for AI agents with SDK, API, CLI, and integrations for long-term memory.
+- [**local-memory-mcp**](https://github.com/studiomeyer-io/local-memory-mcp) — A local SQLite and knowledge-graph memory server for MCP clients with hybrid retrieval, bi-temporal queries, and contradiction detection.
+- [**MARM Memory**](https://github.com/Lyellr88/marm-memory) — A local memory layer that combines session history, codebase indexing, and concept graphs for coding agents.
 
 #### Coding-agent memory
 
@@ -147,6 +154,7 @@ Systems that persist context across agent sessions, projects, or tools.
 - [**mnemos**](https://github.com/arhuman/mnemos) — A local Go MCP memory server indexing Markdown and OKF knowledge bases with file-and-section citations.
 - [**mcp-memory**](https://github.com/corporatepiyush/mcp-memory) — A Rust MCP server combining persistent entity memory, code intelligence, graph traversal, and hybrid search in SQLite.
 - [**codebase-memory-mcp**](https://github.com/DeusData/codebase-memory-mcp) — A structural code-intelligence MCP server indexing repositories into a persistent knowledge graph.
+- [**rag-knowledge-base**](https://github.com/yohasacura/rag-knowledge-base) — An offline RAG storage and MCP server for local document collections, with optional OCR, web UI, APIs, and export/import.
 
 #### Engineering knowledge systems
 
@@ -160,6 +168,10 @@ Systems that persist context across agent sessions, projects, or tools.
 Tools that use models to compile sources into living, queryable wikis, inspired by [Karpathy's LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f).
 
 - [**openwiki**](https://github.com/langchain-ai/openwiki) — A self-maintaining wiki for codebases or personal knowledge with connectors and a visualizer.
+- [**Quivr**](https://github.com/QuivrHQ/quivr) — A customizable RAG engine and “second brain” foundation that accepts many file types, supports multiple LLMs and vector stores, and can be embedded through `quivr-core`.
+- [**second-brain-mcp**](https://github.com/ddmanyes/second-brain-mcp) — A self-maintaining Markdown knowledge base that ingests papers and notes, auto-links related content, and exposes memory through MCP.
+- [**MeMex Zero-RAG**](https://github.com/JPeetz/MeMex-Zero-RAG) — A Markdown-and-Git knowledge base with MCP, multi-agent support, graph visualization, and a deliberate no-embeddings/no-vector-database approach.
+- [**LLM Wiki MCP**](https://github.com/Electro-resonance/LLM-WIKI-MCP) — A local-first Markdown wiki with CLI and MCP workflows for ingestion, retrieval, context packs, graph export, linting, and repair.
 - [**nanowiki**](https://github.com/ievertan00/nanowiki) — A local knowledge compiler with CLI, agent skills, automatic Maps of Content, and Obsidian-native output.
 - [**llm-wiki**](https://github.com/patrick204nqh/llm-wiki) — An LLM-powered personal wiki CLI with ingestion, automatic linking, multi-step retrieval, and wiki linting.
 - [**llmwiki-cli**](https://github.com/doum1004/llmwiki-cli) — A CLI for agents to build and maintain multiple personal knowledge bases with graph visualization.
@@ -179,6 +191,7 @@ Systems that make relationships, provenance, and agent access first-class.
 - [**4DPocket**](https://github.com/onllm-dev/4DPocket) — A self-hosted AI knowledge base with multi-source capture, entity graphs, hybrid search, and MCP.
 - [**Memex**](https://github.com/jagdeepvirdi/memex) — A self-hosted Personal Knowledge OS for notes, links, voice memos, books, and other personal data.
 - [**KnoArbor**](https://github.com/pxcg/knoarbor) — A local-first system for compiling documents and conversations into traceable knowledge with entity extraction and concept graphs.
+- [**memoryweb**](https://github.com/corbym/memoryweb) — A graph-first MCP server where concepts are nodes and typed narrative edges preserve the “because” behind a connection.
 - [**Microsoft GraphRAG**](https://github.com/microsoft/graphrag) — A modular graph-based RAG pipeline and research reference. Its maintainers currently describe it as largely in maintenance mode.
 
 #### MCP knowledge servers
@@ -189,6 +202,17 @@ Systems that make relationships, provenance, and agent access first-class.
 - [**knowledge-mcp**](https://github.com/cristinecula/knowledge-mcp) — A shared agent knowledge system with memory decay, associative linking, revalidation, graph visualization, and Git-based sync.
 - [**MegaMemory**](https://github.com/khoantd/MegaMemory) — A persistent project knowledge graph MCP server with semantic search, concept linking, and code extraction.
 - [**stancsz/second-brain**](https://github.com/stancsz/second-brain) — A standalone, local SQLite-backed MCP server and Claude Code skill with Markdown storage.
+
+### Web capture, extraction, and archiving
+
+The web is a valuable but unstable source. Capture the readable content, original URL, retrieval time, and—when it matters—the raw snapshot.
+
+- [**Crawl4AI**](https://github.com/unclecode/crawl4ai) — An LLM-friendly crawler and scraper that handles dynamic pages and produces clean Markdown, links, citations, and structured extraction results.
+- [**getdocs**](https://github.com/jonbakerfish/getdocs) — Crawls documentation sites into local Markdown for coding agents and RAG, with source-first repository cloning for projects that publish their docs in Git.
+- [**Clusy Crawler**](https://github.com/clusy-io/clusy-crawler) — A bounded, self-hosted URL-to-clean-Markdown extractor with Rust/Python support, conditional Chromium, PDF handling, and provenance-oriented output.
+- [**ArchiveBox**](https://github.com/ArchiveBox/ArchiveBox) — A self-hosted web archive that preserves URLs, browser history, HTML, JavaScript, PDFs, media, and other snapshot formats for long-term reference.
+- [**Readability.js**](https://github.com/mozilla/readability) — The content-extraction library behind Firefox Reader View; useful as a focused article-cleaning stage before chunking and indexing.
+- [**Memos Web Clipper**](https://github.com/usememos/web-clipper) — A browser extension that clips pages, selections, and images as Markdown directly into a self-hosted Memos instance.
 
 ### Capture and research
 
@@ -243,6 +267,20 @@ General-purpose libraries for implementing the capture, memory, retrieval, and a
 | [**DuckDB**](https://duckdb.org/) | Embedded analytical database for exploring event logs, captures, and knowledge metrics |
 | [**Yjs**](https://github.com/yjs/yjs) | CRDT building block for collaborative and eventually consistent knowledge editing |
 | [**Reciprocal Rank Fusion**](https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf) | A simple method for combining ranked results from lexical, vector, and graph retrieval |
+
+### Systems programming and code intelligence
+
+Use these when the second brain must understand repositories structurally, run locally with low overhead, or serve search from a fast embedded index.
+
+| Tool | Why it belongs here |
+| --- | --- |
+| [**tree-sitter**](https://github.com/tree-sitter/tree-sitter) | Incremental parsing and concrete syntax trees for syntax-aware chunking, symbol extraction, and changed-file reindexing |
+| [**SCIP**](https://github.com/scip-code/scip) | A language-agnostic code-intelligence indexing protocol for definitions, references, symbols, and cross-file navigation |
+| [**Tantivy**](https://github.com/quickwit-oss/tantivy) | A fast Lucene-inspired full-text and BM25 search engine library written in Rust |
+| [**ripgrep**](https://github.com/BurntSushi/ripgrep) | A pragmatic lexical-search baseline that is fast, Git-aware, and useful for exact matches and fallback retrieval |
+| [**codemogger**](https://github.com/glommer/codemogger) | A code-indexing library and MCP server that combines tree-sitter semantic units, local embeddings, and SQLite full-text/vector search |
+| [**ctx-sys**](https://github.com/david-franz/ctx-sys) | A local hybrid RAG system over a code knowledge graph, combining tree-sitter, FTS5, vectors, relationships, and reciprocal-rank fusion |
+| [**QEX**](https://github.com/us/qex) | A lightweight Rust MCP server for semantic code search with BM25, optional dense vectors, tree-sitter chunking, and incremental indexing |
 
 ## Concepts and inspiration
 
