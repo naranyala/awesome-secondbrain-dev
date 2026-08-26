@@ -28,6 +28,8 @@ This list focuses on open-source, local-first, and developer-oriented projects. 
 - [Ready-to-use systems](#ready-to-use-systems)
 - [Web capture, extraction, and archiving](#web-capture-extraction-and-archiving)
 - [Developer building blocks](#developer-building-blocks)
+- [Rich media processing and multimodal extraction](#rich-media-processing-and-multimodal-extraction)
+- [Full-text search](#full-text-search)
 - [Systems programming and code intelligence](#systems-programming-and-code-intelligence)
 - [Concepts and inspiration](#concepts-and-inspiration)
 - [Build your own](#build-your-own)
@@ -50,6 +52,8 @@ There is no single best second brain. Start with the shape of the problem you ac
 | Build a self-hosted RAG knowledge base | [Quivr](https://github.com/QuivrHQ/quivr), [second-brain-mcp](https://github.com/ddmanyes/second-brain-mcp), [rag-knowledge-base](https://github.com/yohasacura/rag-knowledge-base) | Ingests files, retrieves grounded context, and exposes a usable app or MCP surface |
 | Build a web-to-Markdown capture pipeline | [Crawl4AI](https://github.com/unclecode/crawl4ai), [getdocs](https://github.com/jonbakerfish/getdocs), [ArchiveBox](https://github.com/ArchiveBox/ArchiveBox), [Readability.js](https://github.com/mozilla/readability) | Turns live pages into clean, durable inputs while preserving URLs and provenance |
 | Index source code at systems speed | [tree-sitter](https://github.com/tree-sitter/tree-sitter), [SCIP](https://github.com/scip-code/scip), [Tantivy](https://github.com/quickwit-oss/tantivy), [codemogger](https://github.com/glommer/codemogger) | Combines syntax-aware chunks, code relationships, and fast local lexical retrieval |
+| Choose a lexical search engine | [SQLite FTS5](https://sqlite.org/fts5.html), [Tantivy](https://github.com/quickwit-oss/tantivy), [Bleve](https://github.com/blevesearch/bleve), [Meilisearch](https://github.com/meilisearch/meilisearch) | Start with exact, explainable retrieval before adding semantic or graph search |
+| Make media searchable | [yt-dlp](https://github.com/yt-dlp/yt-dlp), [FFmpeg](https://github.com/FFmpeg/FFmpeg), [Whisper](https://github.com/openai/whisper), [Tesseract](https://github.com/tesseract-ocr/tesseract) | Preserve the original asset while deriving transcripts, OCR, thumbnails, metadata, and timestamps |
 
 ## Reference architecture
 
@@ -210,6 +214,7 @@ The web is a valuable but unstable source. Capture the readable content, origina
 - [**Crawl4AI**](https://github.com/unclecode/crawl4ai) — An LLM-friendly crawler and scraper that handles dynamic pages and produces clean Markdown, links, citations, and structured extraction results.
 - [**getdocs**](https://github.com/jonbakerfish/getdocs) — Crawls documentation sites into local Markdown for coding agents and RAG, with source-first repository cloning for projects that publish their docs in Git.
 - [**Clusy Crawler**](https://github.com/clusy-io/clusy-crawler) — A bounded, self-hosted URL-to-clean-Markdown extractor with Rust/Python support, conditional Chromium, PDF handling, and provenance-oriented output.
+- [**yt-dlp**](https://github.com/yt-dlp/yt-dlp) — A feature-rich command-line downloader for web-hosted audio and video, useful for capturing permitted media together with stable filenames and source metadata.
 - [**ArchiveBox**](https://github.com/ArchiveBox/ArchiveBox) — A self-hosted web archive that preserves URLs, browser history, HTML, JavaScript, PDFs, media, and other snapshot formats for long-term reference.
 - [**Readability.js**](https://github.com/mozilla/readability) — The content-extraction library behind Firefox Reader View; useful as a focused article-cleaning stage before chunking and indexing.
 - [**Memos Web Clipper**](https://github.com/usememos/web-clipper) — A browser extension that clips pages, selections, and images as Markdown directly into a self-hosted Memos instance.
@@ -242,7 +247,24 @@ General-purpose libraries for implementing the capture, memory, retrieval, and a
 | --- | --- |
 | [**Docling**](https://github.com/docling-project/docling) | Converts diverse documents into a unified representation for Markdown, JSON, and RAG pipelines |
 | [**Docling-Graph**](https://github.com/docling-project/docling-graph) | Turns documents into validated structured objects and explicit semantic knowledge graphs |
+| [**Unstructured**](https://github.com/Unstructured-IO/unstructured) | Partitions complex documents and media into structured elements, with PDF/image strategies, OCR hooks, metadata, and downstream chunking support |
 | [**Neo4j GraphRAG for Python**](https://github.com/neo4j/neo4j-graphrag-python) | First-party Python components for building GraphRAG applications with Neo4j |
+
+### Rich media processing and multimodal extraction
+
+Treat a photo, recording, video, scan, or PDF as a durable source plus a set of derived representations. Keep the original bytes, then attach text, thumbnails, metadata, regions, and timestamps so retrieval can cite the exact place in the asset.
+
+| Tool | Why it belongs here |
+| --- | --- |
+| [**FFmpeg**](https://github.com/FFmpeg/FFmpeg) | The systems-level toolbox for decoding, transcoding, probing, filtering, extracting audio, and generating video frames or thumbnails |
+| [**GStreamer**](https://github.com/GStreamer/gstreamer) | A composable multimedia pipeline framework for live capture, streaming, decoding, transformation, and playback |
+| [**libvips**](https://github.com/libvips/libvips) | A fast, low-memory, threaded image library for resizing, thumbnails, pyramids, format conversion, and large-image handling |
+| [**image**](https://github.com/image-rs/image) | A Rust crate for encoding, decoding, and basic processing across common image formats when a native, dependency-light path is useful |
+| [**Symphonia**](https://github.com/pdeljanov/Symphonia) | A pure-Rust library for multimedia demuxing, tag reading, and audio decoding before transcription or waveform analysis |
+| [**Tesseract OCR**](https://github.com/tesseract-ocr/tesseract) | An OCR engine and C/C++ library that turns scans, screenshots, and image regions into searchable text with hOCR, PDF, TSV, and layout-friendly outputs |
+| [**Whisper**](https://github.com/openai/whisper) + [**faster-whisper**](https://github.com/SYSTRAN/faster-whisper) | Speech-to-text for recordings and video; retain segment and word timestamps so transcript hits can jump back to the source moment |
+| [**ExifTool**](https://github.com/exiftool/exiftool) | Reads and writes metadata across image, audio, video, and document formats for provenance, capture dates, camera data, and durable asset identity |
+| [**OpenCV**](https://github.com/opencv/opencv) | Native computer-vision primitives for frame sampling, scene detection, image cleanup, and optional visual feature extraction |
 
 ### MCP SDKs and frameworks
 
@@ -257,7 +279,6 @@ General-purpose libraries for implementing the capture, memory, retrieval, and a
 
 | Tool | What it is |
 | --- | --- |
-| [**SQLite FTS5**](https://sqlite.org/fts5.html) | Lightweight lexical search foundation for local systems |
 | [**sqlite-vec**](https://github.com/asg017/sqlite-vec) | Vector search in SQLite when a separate vector database would be unnecessary overhead |
 | [**Qdrant**](https://qdrant.tech/) | Open-source vector database for semantic retrieval and filtering |
 | [**Chroma**](https://github.com/chroma-core/chroma) | Open-source embedding database for retrieval experiments with persistence and metadata filtering |
@@ -268,6 +289,25 @@ General-purpose libraries for implementing the capture, memory, retrieval, and a
 | [**Yjs**](https://github.com/yjs/yjs) | CRDT building block for collaborative and eventually consistent knowledge editing |
 | [**Reciprocal Rank Fusion**](https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf) | A simple method for combining ranked results from lexical, vector, and graph retrieval |
 
+### Full-text search
+
+Lexical search is the dependable baseline for a second brain: exact terms, identifiers, error messages, filenames, and cited passages remain fast and inspectable. Use an embedded engine for a personal vault, or a search service when many clients share one index.
+
+| Tool | Why it belongs here |
+| --- | --- |
+| [**SQLite FTS5**](https://sqlite.org/fts5.html) | Built-in full-text indexing for a compact, transactional, local-first knowledge store |
+| [**Tantivy**](https://github.com/quickwit-oss/tantivy) | A fast Lucene-inspired full-text and BM25 search library written in Rust |
+| [**Bleve**](https://github.com/blevesearch/bleve) | A Go indexing and search library with analyzers, phrase/fuzzy queries, facets, highlighting, BM25, and optional hybrid search |
+| [**Apache Lucene**](https://github.com/apache/lucene) | The mature Java search library behind many search products; useful when you need rich analyzers, inverted indexes, and query composition |
+| [**Xapian**](https://github.com/xapian/xapian) | An embeddable C++ search library with probabilistic ranking and language bindings for native applications |
+| [**Meilisearch**](https://github.com/meilisearch/meilisearch) | A developer-friendly search API with typo tolerance, filtering, ranking, and optional hybrid search for web or multi-client products |
+| [**Typesense**](https://github.com/typesense/typesense) | A fast, typo-tolerant search server with filtering, faceting, and instant-search ergonomics |
+| [**Sonic**](https://github.com/valeriansaliou/sonic) | A small, schema-less Rust search backend for lightweight deployments, autocomplete, typo correction, and identifier lookup |
+| [**ParadeDB / pg_search**](https://github.com/paradedb/paradedb) | PostgreSQL-native BM25 search when documents, metadata, permissions, and retrieval should share one relational system |
+| [**Manticore Search**](https://github.com/manticoresoftware/manticoresearch) | An SQL-oriented search database with full-text, vector, hybrid retrieval, and real-time indexing |
+| [**Zoekt**](https://github.com/sourcegraph/zoekt) | Trigram-based source-code search with repository indexing, regexp/substring queries, symbol-aware ranking, and a web/API surface |
+| [**Quickwit**](https://github.com/quickwit-oss/quickwit) | A distributed Rust search engine for large, append-heavy corpora when a single embedded index is no longer enough |
+
 ### Systems programming and code intelligence
 
 Use these when the second brain must understand repositories structurally, run locally with low overhead, or serve search from a fast embedded index.
@@ -276,7 +316,6 @@ Use these when the second brain must understand repositories structurally, run l
 | --- | --- |
 | [**tree-sitter**](https://github.com/tree-sitter/tree-sitter) | Incremental parsing and concrete syntax trees for syntax-aware chunking, symbol extraction, and changed-file reindexing |
 | [**SCIP**](https://github.com/scip-code/scip) | A language-agnostic code-intelligence indexing protocol for definitions, references, symbols, and cross-file navigation |
-| [**Tantivy**](https://github.com/quickwit-oss/tantivy) | A fast Lucene-inspired full-text and BM25 search engine library written in Rust |
 | [**ripgrep**](https://github.com/BurntSushi/ripgrep) | A pragmatic lexical-search baseline that is fast, Git-aware, and useful for exact matches and fallback retrieval |
 | [**codemogger**](https://github.com/glommer/codemogger) | A code-indexing library and MCP server that combines tree-sitter semantic units, local embeddings, and SQLite full-text/vector search |
 | [**ctx-sys**](https://github.com/david-franz/ctx-sys) | A local hybrid RAG system over a code knowledge graph, combining tree-sitter, FTS5, vectors, relationships, and reciprocal-rank fusion |
