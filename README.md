@@ -93,6 +93,7 @@ Foundational tools where notes, links, and files are the durable source of truth
 - [**SilverBullet**](https://github.com/silverbulletmd/silverbullet) — A private, self-hosted, programmable Markdown knowledge base with bidirectional links, queries, templates, and Lua scripting.
 - [**TriliumNext**](https://github.com/TriliumNext/Trilium) — A self-hosted personal knowledge base with nested notes, full-text search, code notes, scripting, revisions, synchronization, and an API.
 - [**Memos**](https://github.com/usememos/memos) — A lightweight, self-hosted, Markdown-native quick-capture system with a single-binary deployment and API integrations.
+- [**ReMynd**](https://remyndai.com/) — A macOS desktop app that gives your computer local photographic memory for you and your AI agents, with local transcription and MCP support.
 
 ### Desktop, web, and publishing surfaces
 
